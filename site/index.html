@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Secret Santa Generator (No Sign-Up, With Exclusions) 2026</title>
+<meta name="description" content="Draw Secret Santa names free in seconds. No sign-up or emails. Add exclusions for couples and send everyone a private reveal link. Runs in your browser.">
+<meta name="keywords" content="secret santa generator, secret santa name drawer, free secret santa generator no sign up, secret santa with exclusions, secret santa randomizer, gift exchange generator, white elephant rules, yankee swap rules">
+<link rel="canonical" href="https://quietstack-labs.github.io/secret-santa-kit-2026/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b23a48">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quietstack-labs.github.io/secret-santa-kit-2026/">
+<meta property="og:site_name" content="Quietstack Labs">
+<meta property="og:title" content="Free Secret Santa Generator (No Sign-Up, With Exclusions)">
+<meta property="og:description" content="Enter names, add exclusions for couples, draw, and send everyone a private link. No sign-up, no emails, nothing stored.">
+<meta property="og:image" content="https://quietstack-labs.github.io/secret-santa-kit-2026/img/cover-1280x720.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Secret Santa Generator (No Sign-Up, With Exclusions) 2026">
+<meta name="twitter:description" content="Draw names with exclusions and share private reveal links. Runs entirely in your browser.">
+<meta name="twitter:image" content="https://quietstack-labs.github.io/secret-santa-kit-2026/img/cover-1280x720.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Secret Santa Generator","url":"https://quietstack-labs.github.io/secret-santa-kit-2026/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Client-side Secret Santa name drawer with exclusions and private reveal links. No sign-up, no data collection.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Quietstack Labs","url":"https://quietstack-labs.github.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this Secret Santa generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no sign-up, no email address and no payment. The draw runs entirely in your browser."}},
+{"@type":"Question","name":"How do exclusions work?","acceptedAnswer":{"@type":"Answer","text":"Write one rule per line. 'Alex & Sam' means neither draws the other (great for couples). 'Alex > Sam' means only Alex must not draw Sam. 'Ann, Bob, Cy' excludes every pair in that household. If the rules make a fair draw impossible, the tool tells you."}},
+{"@type":"Question","name":"Can the organizer play too without seeing the results?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the draw you get one private link per person. Send each person their own link; the list of who drew whom stays hidden unless you choose to show it."}},
+{"@type":"Question","name":"Is my data stored or sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Names never leave your device. Each reveal link carries its own assignment inside the part of the URL after the # sign, which browsers do not send to the server. There are no cookies, analytics or trackers."}},
+{"@type":"Question","name":"Are the reveal links secure?","acceptedAnswer":{"@type":"Answer","text":"They are lightly scrambled so nobody sees the result at a glance, but they are not encrypted. A determined person could decode a link, so only send each link to its owner. It is a party game, not a vault."}},
+{"@type":"Question","name":"How many people can join?","acceptedAnswer":{"@type":"Answer","text":"Up to 200 names. Three or more makes it a real surprise."}},
+{"@type":"Question","name":"What is the difference between Secret Santa, White Elephant and Yankee Swap?","acceptedAnswer":{"@type":"Answer","text":"In Secret Santa each person secretly buys a gift for one drawn name. In White Elephant everyone brings one (often funny) gift and players take turns opening or stealing. Yankee Swap uses the same stealing game with useful gifts, and the first player gets a final swap."}}
+]}
+</script>
+<style>
+  :root { --acc:#b23a48; --acc-2:#8f2b38; --pine:#1f5f4a; --gold:#e2b04a; --bg:#fbf6f4; --txt:#1f1b1b; --muted:#5f5656; --card:#ffffff; --line:#eadcdc; --soft:#f6eaea; --ok:#1f7a50; --err:#b3261e; --input:#ffffff; --on-acc:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --acc:#f08a97; --acc-2:#f6a8b2; --pine:#7cc7ac; --gold:#f0c66c; --bg:#141112; --txt:#f2ecec; --muted:#b5a9aa; --card:#1f1a1b; --line:#3a3031; --soft:#2a2223; --ok:#6fd3a0; --err:#ff8a80; --input:#181415; --on-acc:#1a0f10; }
+  }
+  :root[data-theme="dark"] { --acc:#f08a97; --acc-2:#f6a8b2; --pine:#7cc7ac; --gold:#f0c66c; --bg:#141112; --txt:#f2ecec; --muted:#b5a9aa; --card:#1f1a1b; --line:#3a3031; --soft:#2a2223; --ok:#6fd3a0; --err:#ff8a80; --input:#181415; --on-acc:#1a0f10; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.55; }
+  a { color:var(--acc); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 16px; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:14px 0; font-size:.9rem; }
+  .top a { color:var(--muted); text-decoration:none; }
+  .theme { background:none; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:6px 12px; cursor:pointer; font:inherit; }
+  h1 { font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.15; margin:8px 0 8px; }
+  h1 span { color:var(--acc); }
+  .lede { color:var(--muted); font-size:1.08rem; margin:0 0 22px; max-width:680px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; padding:0; list-style:none; }
+  .badges li { background:var(--soft); border-radius:999px; padding:4px 12px; font-size:.85rem; color:var(--txt); }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:0 6px 24px rgba(0,0,0,.05); }
+  label { display:block; font-weight:650; margin:0 0 6px; }
+  .hint { font-weight:400; color:var(--muted); font-size:.88rem; }
+  textarea, input[type=text] { width:100%; font:inherit; color:var(--txt); background:var(--input); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  textarea:focus, input:focus, button:focus-visible, a:focus-visible { outline:3px solid color-mix(in srgb, var(--acc) 45%, transparent); outline-offset:1px; }
+  textarea { min-height:150px; resize:vertical; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .field { margin-bottom:16px; }
+  details.opts { margin:4px 0 16px; }
+  details.opts summary { cursor:pointer; color:var(--muted); font-weight:600; }
+  .opts .cols { margin-top:12px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; font:inherit; font-weight:700; border-radius:10px; padding:12px 20px; border:2px solid var(--acc); background:var(--acc); color:var(--on-acc); cursor:pointer; text-decoration:none; }
+  .btn.alt { background:transparent; color:var(--acc); }
+  .btn.small { padding:7px 12px; font-size:.9rem; border-width:1.5px; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .msg { margin:14px 0 0; padding:10px 14px; border-radius:10px; display:none; }
+  .msg.err { display:block; background:color-mix(in srgb, var(--err) 12%, transparent); color:var(--err); }
+  .msg.ok { display:block; background:color-mix(in srgb, var(--ok) 12%, transparent); color:var(--ok); }
+  #results { display:none; margin-top:22px; }
+  #results h2 { margin:0 0 6px; }
+  .people { list-style:none; padding:0; margin:14px 0; display:grid; gap:8px; }
+  .people li { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--card); }
+  .people .who { font-weight:650; overflow-wrap:anywhere; }
+  .people .sent { color:var(--ok); font-size:.85rem; }
+  #spoiler { display:none; margin-top:16px; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+  .reveal { text-align:center; padding:34px 22px; }
+  .reveal .big { font-size:clamp(2rem,8vw,3.4rem); font-weight:800; color:var(--acc); margin:12px 0; overflow-wrap:anywhere; }
+  .reveal .meta { color:var(--muted); }
+  .gift { font-size:3rem; line-height:1; }
+  section { padding:40px 0 6px; }
+  h2 { color:var(--acc); margin:0 0 14px; font-size:1.45rem; }
+  ol.steps { padding-left:20px; margin:0; }
+  ol.steps li { margin-bottom:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; }
+  .card h3 { margin:0 0 6px; font-size:1.08rem; }
+  .card p, .card li { color:var(--muted); margin:0 0 10px; }
+  .card ul { padding-left:18px; margin:0 0 12px; }
+  .card .btn { margin-top:auto; align-self:flex-start; }
+  .card img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); margin-bottom:12px; }
+  .price { font-weight:800; color:var(--txt); }
+  .tag { display:inline-block; font-size:.75rem; font-weight:700; background:var(--gold); color:#3a2a00; border-radius:6px; padding:2px 8px; margin-bottom:8px; }
+  .tag.soon { background:var(--soft); color:var(--muted); }
+  details.faq { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:10px; }
+  details.faq summary { font-weight:650; cursor:pointer; }
+  details.faq p { color:var(--muted); margin:8px 0 0; }
+  footer { color:var(--muted); font-size:.88rem; text-align:center; padding:36px 0 44px; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--txt); color:var(--bg); padding:10px 16px; border-radius:999px; font-size:.92rem; opacity:0; pointer-events:none; transition:opacity .2s; }
+  .toast.on { opacity:1; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  @media (max-width:640px) { .cols { grid-template-columns:1fr; } .panel { padding:16px; } .people li .row { width:100%; } }
+  @media print {
+    body { background:#fff; color:#000; }
+    .noprint, .top, header, section, footer, #tool, .toast { display:none !important; }
+    #results, #spoiler { display:block !important; }
+    #results > :not(#spoiler) { display:none !important; }
+    .panel { border:none; box-shadow:none; padding:0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top noprint"><a href="https://quietstack-labs.github.io/">Quietstack Labs</a><button class="theme" id="theme" type="button" aria-label="Toggle dark mode">Theme</button></div>
+</div>
+
+<main class="wrap">
+  <!-- Reveal view (opened from a private link) -->
+  <div id="revealView" class="panel reveal" hidden>
+    <div class="gift" aria-hidden="true">🎁</div>
+    <h1 id="rvHello">Hi!</h1>
+    <p class="meta" id="rvIntro">Your Secret Santa match is ready. Make sure nobody is looking over your shoulder.</p>
+    <button class="btn" id="rvBtn" type="button">Reveal my person</button>
+    <div id="rvResult" hidden>
+      <p class="meta">You are the Secret Santa for</p>
+      <p class="big" id="rvName"></p>
+      <p class="meta" id="rvMeta"></p>
+      <p class="meta" id="rvMsg"></p>
+      <p class="meta">Keep it secret! Bookmark this page if you might forget.</p>
+    </div>
+    <p style="margin-top:26px"><a href="./" id="rvOwn">Organize your own Secret Santa, free</a></p>
+  </div>
+  <div id="badLink" class="msg err" role="alert">This reveal link looks incomplete. Ask your organizer to send it again (copy the whole link).</div>
+
+  <div id="tool">
+    <h1>Free Secret Santa Generator <span>with exclusions</span></h1>
+    <p class="lede">Type everyone's names, add couples who shouldn't draw each other, and click Draw. Each person gets a private link that reveals only their own match, so the organizer can play too.</p>
+    <ul class="badges" aria-label="Features">
+      <li>No sign-up</li><li>No emails needed</li><li>Exclusions for couples</li><li>Private reveal links</li><li>Nothing stored or tracked</li>
+    </ul>
+
+    <div class="panel">
+      <form id="form" autocomplete="off" novalidate>
+        <div class="cols">
+          <div class="field">
+            <label for="names">Names <span class="hint">one per line (or comma-separated)</span></label>
+            <textarea id="names" placeholder="Alex&#10;Sam&#10;Jordan&#10;Taylor&#10;Morgan" spellcheck="false"></textarea>
+          </div>
+          <div class="field">
+            <label for="excl">Exclusions <span class="hint">optional, one rule per line</span></label>
+            <textarea id="excl" placeholder="Alex &amp; Sam      (couple: neither draws the other)&#10;Jordan > Taylor  (Jordan must not draw Taylor)&#10;Ann, Bob, Cy     (same household)" spellcheck="false"></textarea>
+          </div>
+        </div>
+        <details class="opts">
+          <summary>Add event details to the reveal links (optional)</summary>
+          <div class="cols">
+            <div class="field"><label for="ev">Event name</label><input type="text" id="ev" maxlength="80" placeholder="Office Secret Santa"></div>
+            <div class="field"><label for="bud">Spending limit</label><input type="text" id="bud" maxlength="30" placeholder="$25"></div>
+            <div class="field"><label for="dt">Exchange date</label><input type="text" id="dt" maxlength="40" placeholder="Friday, Dec 18"></div>
+            <div class="field"><label for="note">Note to everyone</label><input type="text" id="note" maxlength="140" placeholder="Wrap it and bring it to the party!"></div>
+          </div>
+        </details>
+        <div class="row">
+          <button class="btn" type="submit" id="drawBtn">Draw names</button>
+          <button class="btn alt" type="button" id="exampleBtn">Try an example</button>
+        </div>
+        <div id="msg" class="msg" role="status" aria-live="polite"></div>
+      </form>
+
+      <div id="results" aria-live="polite">
+        <h2>Done! Send each person their private link</h2>
+        <p class="hint">Only the person who opens a link sees their match. You don't need to look. Links work on any device and never expire.</p>
+        <ul class="people" id="people"></ul>
+        <div class="row noprint">
+          <button class="btn small alt" type="button" id="copyAll">Copy all links</button>
+          <button class="btn small alt" type="button" id="showAll">Show full results (spoiler)</button>
+          <button class="btn small alt" type="button" id="redraw">Draw again</button>
+        </div>
+        <div id="spoiler">
+          <h2>Full results</h2>
+          <table><thead><tr><th>Giver</th><th>Gives a gift to</th></tr></thead><tbody id="tbody"></tbody></table>
+          <div class="row noprint" style="margin-top:12px">
+            <button class="btn small alt" type="button" id="copyList">Copy list</button>
+            <button class="btn small alt" type="button" id="printList">Print list</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="msg err" style="display:block">This generator needs JavaScript (it runs only in your browser).</p></noscript>
+  </div>
+
+  <section class="noprint">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Enter at least three names. Duplicates are flagged.</li>
+      <li>Add exclusions: <b>Alex &amp; Sam</b> (both ways), <b>Alex &gt; Sam</b> (one way) or <b>Ann, Bob, Cy</b> (a household).</li>
+      <li>Click <b>Draw names</b>. Nobody draws themselves, every exclusion is respected, and if the rules make a draw impossible you'll be told why.</li>
+      <li>Send each person their own link by text, chat or email. They open it and tap <b>Reveal</b>.</li>
+      <li>Prefer paper? Show the full results and print them, or use the draw slips in the kit below.</li>
+    </ol>
+  </section>
+
+  <section class="noprint" id="more">
+    <h2>Make the exchange easy</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="img/cover-1280x720.png" alt="Secret Santa and Gift Exchange Organizer Kit 2026: spreadsheet and printable cards" width="1280" height="720" loading="lazy">
+        <span class="tag">New for 2026</span>
+        <h3>Secret Santa &amp; Gift Exchange Organizer Kit</h3>
+        <ul>
+          <li>Excel / Google Sheets organizer: participants, exclusions, a draw checker, wishlists and a gift tracker</li>
+          <li>White Elephant &amp; Yankee Swap turn tracker and an office party checklist</li>
+          <li>11 printable pages: invitations, wishlist cards, draw slips, gift tags and rules sheets</li>
+        </ul>
+        <p>Pairs with the free generator above: draw online, run everything else from the kit.</p>
+        <p><span class="price">$5</span> · <a href="secret-santa-kit-2026-free-sample.pdf" download>free gift tags (PDF)</a></p>
+        <a class="btn" href="https://playmaster72.gumroad.com/l/secret-santa-kit-2026">Get the kit, $5</a>
+      </div>
+      <div class="card">
+        <img src="https://quietstack-labs.github.io/holiday-planner-2026/img/cover-1280x720.png" alt="Holiday Gift and Budget Planner 2026 cover" width="1280" height="720" loading="lazy">
+        <span class="tag">Cyber Week: 40% off</span>
+        <h3>Holiday Gift &amp; Budget Planner 2026</h3>
+        <ul>
+          <li>Gift list for 50 people with budget vs actual and bought / wrapped / delivered</li>
+          <li>Holiday budget, meal planner, cards, December events and a returns tracker</li>
+          <li>Excel / Google Sheets plus a 29-page printable planner</li>
+        </ul>
+        <p><span class="price">$7</span>, or about $4.20 with code <b>CYBER40</b></p>
+        <a class="btn" href="https://playmaster72.gumroad.com/l/holiday-planner-2026?offer_code=CYBER40">Get 40% off with CYBER40</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="noprint" id="faq">
+    <h2>FAQ</h2>
+    <details class="faq"><summary>Is this Secret Santa generator really free?</summary><p>Yes. There is no sign-up, no email address and no payment. The draw runs entirely in your browser.</p></details>
+    <details class="faq"><summary>How do exclusions work?</summary><p>Write one rule per line. "Alex &amp; Sam" means neither draws the other (great for couples). "Alex &gt; Sam" means only Alex must not draw Sam. "Ann, Bob, Cy" excludes every pair in that household. If the rules make a fair draw impossible, the tool tells you.</p></details>
+    <details class="faq"><summary>Can the organizer play too without seeing the results?</summary><p>Yes. After the draw you get one private link per person. Send each person their own link; the list of who drew whom stays hidden unless you choose to show it.</p></details>
+    <details class="faq"><summary>Is my data stored or sent anywhere?</summary><p>No. Names never leave your device. Each reveal link carries its own assignment inside the part of the URL after the # sign, which browsers do not send to the server. There are no cookies, analytics or trackers.</p></details>
+    <details class="faq"><summary>Are the reveal links secure?</summary><p>They are lightly scrambled so nobody sees the result at a glance, but they are not encrypted. A determined person could decode a link, so only send each link to its owner. It is a party game, not a vault.</p></details>
+    <details class="faq"><summary>How many people can join?</summary><p>Up to 200 names. Three or more makes it a real surprise.</p></details>
+    <details class="faq"><summary>What is the difference between Secret Santa, White Elephant and Yankee Swap?</summary><p>In Secret Santa each person secretly buys a gift for one drawn name. In White Elephant everyone brings one (often funny) gift and players take turns opening or stealing. Yankee Swap uses the same stealing game with useful gifts, and the first player gets a final swap. Printable rules for all three are in the kit.</p></details>
+  </section>
+</main>
+
+<footer class="noprint">
+  <div class="wrap">
+    Made by <a href="https://quietstack-labs.github.io/">Quietstack Labs</a> · No cookies, no analytics, no data collection · <a href="https://github.com/quietstack-labs/secret-santa-kit-2026">Source</a>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="draw.js"></script>
+<script>
+(function () {
+  "use strict";
+  var S = window.SecretSanta, $ = function (id) { return document.getElementById(id); };
+  var last = null;
+
+  // ---------- theme
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("ss-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  $("theme").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ss-theme", next); } catch (e) {}
+  });
+
+  function toast(t) {
+    var el = $("toast"); el.textContent = t; el.classList.add("on");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("on"); }, 1800);
+  }
+  function copy(text, done) {
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(done || "Copied"); } catch (e) { window.prompt("Copy this:", text); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast(done || "Copied"); }, fallback);
+    else fallback();
+  }
+  function showMsg(kind, text) { var m = $("msg"); m.className = "msg " + kind; m.textContent = text; }
+  function base() { return location.href.split("#")[0]; }
+
+  // ---------- reveal view
+  function route() {
+    var h = location.hash || "";
+    var isReveal = /^#r=/.test(h);
+    $("badLink").style.display = "none";
+    if (!isReveal) { $("revealView").hidden = true; $("tool").hidden = false; return; }
+    var data = S.decodeReveal(h.slice(1));
+    if (!data) { $("revealView").hidden = true; $("tool").hidden = false; $("badLink").style.display = "block"; return; }
+    $("tool").hidden = true;
+    $("revealView").hidden = false;
+    $("rvHello").textContent = "Hi " + data.g + "!";
+    $("rvResult").hidden = true;
+    $("rvBtn").hidden = false;
+    $("rvName").textContent = data.r;
+    var meta = [];
+    if (data.e) meta.push(data.e);
+    if (data.b) meta.push("Spending limit: " + data.b);
+    if (data.d) meta.push("Exchange: " + data.d);
+    $("rvMeta").textContent = meta.join(" · ");
+    $("rvMsg").textContent = data.m || "";
+    document.title = "Your Secret Santa match";
+  }
+  $("rvBtn").addEventListener("click", function () { $("rvResult").hidden = false; $("rvBtn").hidden = true; });
+  $("rvOwn").addEventListener("click", function (e) {
+    e.preventDefault(); history.replaceState(null, "", base()); document.title = "Free Secret Santa Generator (No Sign-Up, With Exclusions) 2026"; route();
+  });
+  window.addEventListener("hashchange", route);
+  route();
+
+  // ---------- generator
+  $("exampleBtn").addEventListener("click", function () {
+    $("names").value = "Alex\nSam\nJordan\nTaylor\nMorgan\nRiley";
+    $("excl").value = "Alex & Sam\nJordan > Taylor";
+    $("names").focus();
+  });
+
+  function details() {
+    return { e: $("ev").value.trim(), b: $("bud").value.trim(), d: $("dt").value.trim(), m: $("note").value.trim() };
+  }
+
+  function linkFor(giver, receiver) {
+    var d = details();
+    return base() + "#r=" + S.encodeReveal({ g: giver, r: receiver, e: d.e, b: d.b, d: d.d, m: d.m });
+  }
+
+  function render(names, assignment) {
+    last = { names: names, assignment: assignment };
+    var ul = $("people"); ul.textContent = "";
+    names.forEach(function (g) {
+      var li = document.createElement("li");
+      var who = document.createElement("span"); who.className = "who"; who.textContent = g;
+      var row = document.createElement("div"); row.className = "row";
+      var sent = document.createElement("span"); sent.className = "sent";
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn small alt";
+      b.textContent = "Copy link";
+      b.setAttribute("aria-label", "Copy private link for " + g);
+      b.addEventListener("click", function () { copy(linkFor(g, assignment[g]), "Link for " + g + " copied"); sent.textContent = "copied ✓"; });
+      row.appendChild(sent); row.appendChild(b);
+      if (navigator.share) {
+        var s = document.createElement("button"); s.type = "button"; s.className = "btn small alt"; s.textContent = "Share";
+        s.setAttribute("aria-label", "Share private link with " + g);
+        s.addEventListener("click", function () {
+          navigator.share({ title: "Your Secret Santa match", text: "Hi " + g + "! Open this to see who you're Secret Santa for:", url: linkFor(g, assignment[g]) })
+            .then(function () { sent.textContent = "shared ✓"; }, function () {});
+        });
+        row.appendChild(s);
+      }
+      li.appendChild(who); li.appendChild(row); ul.appendChild(li);
+    });
+    var tb = $("tbody"); tb.textContent = "";
+    names.forEach(function (g) {
+      var tr = document.createElement("tr"), a = document.createElement("td"), c = document.createElement("td");
+      a.textContent = g; c.textContent = assignment[g]; tr.appendChild(a); tr.appendChild(c); tb.appendChild(tr);
+    });
+    $("spoiler").style.display = "none";
+    $("showAll").textContent = "Show full results (spoiler)";
+    $("results").style.display = "block";
+  }
+
+  function run() {
+    var pn = S.parseNames($("names").value);
+    if (pn.errors.length) return showMsg("err", pn.errors.join(" "));
+    if (pn.names.length < 2) return showMsg("err", "Add at least 3 names (one per line).");
+    var pe = S.parseExclusions($("excl").value, pn.names);
+    if (pe.errors.length) return showMsg("err", pe.errors.join(" "));
+    var r = S.draw(pn.names, pe.pairs);
+    if (!r.ok) { $("results").style.display = "none"; return showMsg("err", r.reason); }
+    showMsg("ok", "Drawn! " + pn.names.length + " people" + (pe.pairs.length ? ", " + pe.pairs.length + " exclusion rule(s) respected." : ".") +
+      (pn.names.length === 2 ? " With only 2 people it's not much of a secret!" : ""));
+    render(pn.names, r.assignment);
+    $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); run(); });
+  $("redraw").addEventListener("click", run);
+
+  $("copyAll").addEventListener("click", function () {
+    if (!last) return;
+    copy(last.names.map(function (g) { return g + ": " + linkFor(g, last.assignment[g]); }).join("\n"), "All links copied");
+  });
+  $("showAll").addEventListener("click", function () {
+    var sp = $("spoiler");
+    if (sp.style.display === "block") { sp.style.display = "none"; this.textContent = "Show full results (spoiler)"; return; }
+    if (!window.confirm("Show who drew whom? If you're playing too, this spoils your surprise.")) return;
+    sp.style.display = "block"; this.textContent = "Hide full results";
+  });
+  $("copyList").addEventListener("click", function () {
+    if (!last) return;
+    copy(last.names.map(function (g) { return g + " → " + last.assignment[g]; }).join("\n"), "List copied");
+  });
+  $("printList").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

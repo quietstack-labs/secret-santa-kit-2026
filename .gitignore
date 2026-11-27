@@ -1,0 +1,5 @@
+# Paid product files stay out of the public repo (only the free sample in site/ is published)
+dist/
+*.zip
+__pycache__/
+.pytest_cache/
