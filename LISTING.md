@@ -9,7 +9,7 @@ Status: **NOT published yet** (Gumroad 10-products/day cap). The landing page al
 - **Cover:** images/cover-1280x720.png · **Thumbnail:** images/thumbnail-600.png
 - **Previews:** images/preview-1-printables.png, preview-2-rules.png, preview-3-spreadsheet.png
 - **Landing page / free tool / free sample:** https://quietstack-labs.github.io/secret-santa-kit-2026/
-- **Cross-sell:** Holiday Gift & Budget Planner 2026 → https://quietstack-labs.github.io/holiday-tipping-2026/ (Cyber Week code CYBER40)
+- **Cross-sell:** Holiday Gift & Budget Planner 2026 → https://quietstack-labs.github.io/holiday-tipping-2026/
 
 ## Summary (one line)
 

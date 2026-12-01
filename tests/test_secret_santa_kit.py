@@ -23,7 +23,7 @@ SAMPLE = os.path.join(DIST, "secret-santa-kit-2026-free-sample.pdf")
 EXPECTED_SHEETS = ["Start", "Participants", "Exclusions", "Draw Template", "Assignments", "Wishlists",
                    "Gift Tracker", "Swap Game", "Party Checklist"]
 KIT_URL = "https://quietstack-labs.github.io/secret-santa-kit-2026/"
-HOLIDAY_CYBER = "https://quietstack-labs.github.io/holiday-tipping-2026/"
+HOLIDAY_PAGE = "https://quietstack-labs.github.io/holiday-tipping-2026/"
 LIVE = "https://quietstack-labs.github.io/secret-santa-kit-2026/"
 
 needs_dist = pytest.mark.skipif(not os.path.exists(XLSX), reason="run build.py first (dist/ is not in the repo)")
@@ -212,7 +212,7 @@ def test_site_seo():
 def test_site_links_and_privacy():
     html = read("index.html")
     assert f'href="{KIT_URL}"' in html
-    assert f'href="{HOLIDAY_CYBER}"' in html and "CYBER40" in html
+    assert f'href="{HOLIDAY_PAGE}"' in html and "cyber" not in html.lower()
     assert 'href="https://quietstack-labs.github.io/"' in html
     assert '<script src="draw.js"></script>' in html
     # no third-party scripts, analytics or form posts
