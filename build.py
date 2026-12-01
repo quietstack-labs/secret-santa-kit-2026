@@ -31,8 +31,8 @@ TITLE = "Secret Santa & Gift Exchange Organizer Kit 2026"
 NAME = "secret-santa-kit-2026"
 ZIP_PATH = os.path.join(os.path.dirname(HERE), f"{NAME}-v{VERSION}.zip")
 TOOL_URL = "https://quietstack-labs.github.io/secret-santa-kit-2026/"
-KIT_URL = "https://playmaster72.gumroad.com/l/secret-santa-kit-2026"
-HOLIDAY_URL = "https://playmaster72.gumroad.com/l/holiday-planner-2026"
+KIT_URL = "https://quietstack-labs.github.io/secret-santa-kit-2026/"
+HOLIDAY_URL = "https://quietstack-labs.github.io/holiday-tipping-2026/"
 
 SHEETS = ["Start", "Participants", "Exclusions", "Draw Template", "Assignments", "Wishlists",
           "Gift Tracker", "Swap Game", "Party Checklist"]

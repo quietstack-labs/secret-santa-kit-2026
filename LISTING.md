@@ -4,12 +4,12 @@ Status: **NOT published yet** (Gumroad 10-products/day cap). The landing page al
 
 - **Name:** Secret Santa & Gift Exchange Organizer Kit 2026 (Excel/Google Sheets + Printables)
 - **Price:** $5 (USD)
-- **URL slug:** secret-santa-kit-2026 → https://playmaster72.gumroad.com/l/secret-santa-kit-2026
+- **URL slug:** secret-santa-kit-2026 → https://quietstack-labs.github.io/secret-santa-kit-2026/
 - **Type:** Digital product · file: secret-santa-kit-2026-v1.0.zip (in `deliverables/`, built by `python build.py`)
 - **Cover:** images/cover-1280x720.png · **Thumbnail:** images/thumbnail-600.png
 - **Previews:** images/preview-1-printables.png, preview-2-rules.png, preview-3-spreadsheet.png
 - **Landing page / free tool / free sample:** https://quietstack-labs.github.io/secret-santa-kit-2026/
-- **Cross-sell:** Holiday Gift & Budget Planner 2026 → https://playmaster72.gumroad.com/l/holiday-planner-2026 (Cyber Week code CYBER40)
+- **Cross-sell:** Holiday Gift & Budget Planner 2026 → https://quietstack-labs.github.io/holiday-tipping-2026/ (Cyber Week code CYBER40)
 
 ## Summary (one line)
 

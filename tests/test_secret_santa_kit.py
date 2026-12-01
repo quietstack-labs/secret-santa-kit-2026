@@ -22,8 +22,8 @@ PDFS = {"Letter": os.path.join(DIST, "secret-santa-kit-2026-printable-USLetter.p
 SAMPLE = os.path.join(DIST, "secret-santa-kit-2026-free-sample.pdf")
 EXPECTED_SHEETS = ["Start", "Participants", "Exclusions", "Draw Template", "Assignments", "Wishlists",
                    "Gift Tracker", "Swap Game", "Party Checklist"]
-KIT_URL = "https://playmaster72.gumroad.com/l/secret-santa-kit-2026"
-HOLIDAY_CYBER = "https://playmaster72.gumroad.com/l/holiday-planner-2026?offer_code=CYBER40"
+KIT_URL = "https://quietstack-labs.github.io/secret-santa-kit-2026/"
+HOLIDAY_CYBER = "https://quietstack-labs.github.io/holiday-tipping-2026/"
 LIVE = "https://quietstack-labs.github.io/secret-santa-kit-2026/"
 
 needs_dist = pytest.mark.skipif(not os.path.exists(XLSX), reason="run build.py first (dist/ is not in the repo)")

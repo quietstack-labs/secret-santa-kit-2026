@@ -34,7 +34,7 @@ Thanks for downloading! This kit has everything to run a Secret Santa, White Ele
 
 ## More for the holidays
 
-Holiday Gift & Budget Planner 2026 (gift list, budget, meals, cards, events): https://playmaster72.gumroad.com/l/holiday-planner-2026
+Holiday Gift & Budget Planner 2026 (gift list, budget, meals, cards, events): https://quietstack-labs.github.io/holiday-tipping-2026/
 
 ## Support
 
